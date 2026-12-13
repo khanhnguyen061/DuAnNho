@@ -2,6 +2,27 @@
   if(!defined('_KHANH')){
     die("Truy cap that bai");
   }
+  require_once './manager_course/includes/database.php';
+  $alertScript = '';
+  if($_SERVER['REQUEST_METHOD'] === "POST"){
+    $check = true;
+    $username = trim($_POST['username']);
+    $password = $_POST['password'];
+    $checkUser = getOne("SELECT id FROM users WHERE username = '$username'");  
+    $checkPass = getPass($username);
+    if(empty($checkUser)){
+      $alertScript = "alert('Khong ton tai username! Vui long dang ky');";
+      $check = false;
+    } else {
+      if($password != $checkPass){
+      $alertScript = "alert('Sai mat khau! Vui long nhap lai');";
+      $check = false;
+      }
+    }
+    if($check){
+      $alertScript = "alert('Dang nhap thanh cong'); window.location.href = '?module=auth&action=register'";
+    }
+  }
 ?>
 
 <!DOCTYPE html>
@@ -14,7 +35,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+  <?php if ($alertScript !== ''): ?>
+    <script><?= $alertScript ?></script>
+  <?php endif; ?>
   <form class="login-form" action="" method="post">
     <h2>Đăng nhập</h2>
 
@@ -29,8 +52,8 @@
     </div>
 
     <button type="submit">Dang nhap</button>
-    <<p class="form-footer">
-      Chưa có tài khoản? <a href="register.php">Đăng ký ngay</a>
+    <p class="form-footer" style="margin: 20px;">
+      Chưa có tài khoản? <a href="?module=auth&action=register">Đăng ký ngay</a>
     </p>
   </form>
 
