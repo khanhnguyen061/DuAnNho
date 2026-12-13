@@ -21,7 +21,11 @@
       }
     }
     if($check){
-      $role = $checkUser['role'] ?? 'user';
+      if (isset($checkUser['role'])) {
+          $role = $checkUser['role'];
+      } else {
+          $role = 'user';
+      }
       setSession('user_id', (int)$checkUser['id']);
       setSession('username', $checkUser['username']);
       setSession('role', $role);

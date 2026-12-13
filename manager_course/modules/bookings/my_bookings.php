@@ -4,10 +4,6 @@ if (!defined('_KHANH')) {
 }
 
 $sessionUserId = getSession('user_id');
-if ($sessionUserId === false || (int)$sessionUserId <= 0) {
-    echo "<script>alert('Vui long dang nhap de xem lich dat phong!'); window.location.href = '?module=auth&action=login';</script>";
-    exit;
-}
 $currentUserId = (int)$sessionUserId;
 $alertScript = '';
 

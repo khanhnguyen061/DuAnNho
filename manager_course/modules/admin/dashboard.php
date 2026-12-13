@@ -163,7 +163,7 @@ foreach ($bookings as $b) {
         </tbody>
     </table>
     
-    <h3>2. Quản lý phòng họp</h3><a class="btn" href="?module=rooms&action=create">+ Thêm phòng</a>
+    <h3>2. Quản lý phòng họp</h3><a class="btn" href="?module=admin&action=rooms_admin">+ Thêm phòng</a>
     <table>
         <thead>
             <tr>
@@ -185,8 +185,8 @@ foreach ($bookings as $b) {
                         <td><?= htmlspecialchars($room['location']) ?></td>
                         <td><?= $room['status'] === 'available' ? 'Sẵn sàng' : 'Bảo trì' ?></td>
                         <td>
-                            <a class="btn" href="?module=rooms&action=edit&id=<?= $room['id'] ?>">Sửa</a>
-                            <a class="btn" href="?module=rooms&action=delete&id=<?= $room['id'] ?>" onclick="return confirm('Xoa phong nay?');">Xóa</a>
+                            <a class="btn" href="?module=admin&action=rooms_admin_sua&id=<?= $room['id'] ?>">Sửa</a>
+                            <a class="btn" href="?module=admin&action=rooms_admin_xoa&id=<?= $room['id'] ?>" onclick="return confirm('Xoa phong nay?');">Xóa</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
