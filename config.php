@@ -15,8 +15,8 @@ const _DRIVER = 'mysql';
 const _DEBUG = true;
 
 //thiet lap host
-define('_HOST_URL', 'http://' . $_SERVER['HTTP_HOST'] . '/manager_course');
-define('_HOST_URL_TEMPLATES', _HOST_URL . '/templates');
+define('_HOST_URL', 'http://' . $_SERVER['HTTP_HOST'] . '/DuAnQuanLyPhongHop');
+define('_HOST_URL_TEMPLATES', _HOST_URL . '/manager_course/templates');
 
 //thiet lap patt
 define('_PATH_URL' , __DIR__);

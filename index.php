@@ -6,7 +6,10 @@ ob_start(); // header, cookies tranh loi~
 require_once 'config.php';
 require_once './manager_course/includes/connect.php';
 require_once './manager_course/includes/database.php';
-require_once './manager_course/templates/layout/index.php';
+require_once './manager_course/includes/session.php';
+
+
+
 
 $module = _MODULES;
 $action = _ACTION;
