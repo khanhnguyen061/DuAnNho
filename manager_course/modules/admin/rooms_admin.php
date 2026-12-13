@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $capacity = (int)($_POST['capacity'] ?? 0);
     $location = trim($_POST['location'] ?? '');
-    $status = $_POST['status'] ?? 'available';
+    $status = $_POST['status'];
 
     if ($name === '' || $capacity <= 0) {
         $alertScript = "alert('Vui long nhap ten phong va suc chua hop le!');";
@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'name' => $name,
             'capacity' => $capacity,
             'location' => $location,
-            'status' => in_array($status, ['available', 'maintenance']) ? $status : 'available',
+            'status' => $status
         ];
 
         insert('rooms', $data);

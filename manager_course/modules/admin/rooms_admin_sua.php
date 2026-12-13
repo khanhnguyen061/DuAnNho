@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'name' => $name,
             'capacity' => $capacity,
             'location' => $location,
-            'status' => in_array($status, ['available', 'maintenance']) ? $status : 'available',
+            'status' => $status
         ];
 
         update('rooms', $data, "id = $id");
@@ -62,8 +62,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="form-group">
             <label for="status">Trạng thái</label>
             <select id="status" name="status">
-                <option value="available" <?= $room['status'] === 'available' ? 'selected' : '' ?>>Sẵn sàng</option>
-                <option value="maintenance" <?= $room['status'] === 'maintenance' ? 'selected' : '' ?>>Bảo trì</option>
+                <option value="available"
+                        <?= 
+                            $check = $room['status'];
+                            if ($check==='available'){
+                                echo 'selected';
+                            }  
+                        ?>>Sẵn sàng</option>
+                <option value="maintenance" <?= $check = $room['status'];
+                            if ($check==='maintenance'){
+                                echo 'selected';
+                            }   ?>>Bảo trì</option>
             </select>
         </div>
         <button type="submit">Cập nhật</button>
