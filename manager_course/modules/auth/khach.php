@@ -25,7 +25,7 @@ $rooms = getAll("SELECT * FROM rooms ORDER BY id DESC");
         <div>
             
             <a class="btn" href="?module=bookings&action=my_bookings">Lịch đặt phòng</a>
-            <a style="color: red"; class="btn" href="?module=auth&action=login">Đăng xuất</a>
+            <a style="color: red"; class="btn" href="?module=auth&action=logout">Đăng xuất</a>
 
         </div>
     </div>
