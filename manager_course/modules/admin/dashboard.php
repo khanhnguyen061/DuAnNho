@@ -104,7 +104,7 @@ foreach ($bookings as $b) {
     <div class="top-bar">
         <h2>Trang quản trị tổng (Admin)</h2>
         <div>
-            <a style="color: red;" class="btn" href="?module=auth&action=login">Đăng xuất</a>
+            <a style="color: red;" class="btn" href="?module=auth&action=logout">Đăng xuất</a>
         </div>
     </div>
 
