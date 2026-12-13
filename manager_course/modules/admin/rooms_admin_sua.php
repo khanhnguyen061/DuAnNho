@@ -7,15 +7,10 @@ $alertScript = '';
 $id = (int)($_GET['id'] ?? 0);
 $room = getOne("SELECT * FROM rooms WHERE id = $id");
 
-if (empty($room)) {
-    echo "<script>alert('Khong tim thay phong!'); window.location.href = '?module=rooms&action=list';</script>";
-    exit;
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $capacity = (int)($_POST['capacity'] ?? 0);
-    $location = trim($_POST['location'] ?? '');
+    $name = trim($_POST['name']);
+    $capacity = $_POST['capacity'];
+    $location = trim($_POST['location']);
     $status = $_POST['status'] ?? 'available';
 
     if ($name === '' || $capacity <= 0) {

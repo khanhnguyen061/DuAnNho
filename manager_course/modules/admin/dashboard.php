@@ -6,13 +6,12 @@ if (!defined('_KHANH')) {
 require_once './manager_course/includes/auth_admin.php';
 
 $alertScript = '';
-$currentAdminId = (int)(getSession('user_id') ?? ($_SESSION['user_id'] ?? 0));
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $actionType = $_POST['admin_action'] ?? '';
 
     if ($actionType === 'approve_booking') {
-        $bookingId = (int)($_POST['booking_id'] ?? 0);
+        $bookingId = $_POST['booking_id'];
         $bk = getOne("SELECT * FROM bookings WHERE id = $bookingId");
         if (!empty($bk)) {
             $roomId = (int)$bk['room_id'];
@@ -37,26 +36,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     } elseif ($actionType === 'delete_booking') {
-        $bookingId = (int)($_POST['booking_id'] ?? 0);
+        $bookingId = $_POST['booking_id'];
         delete('bookings', "id = $bookingId");
         $alertScript = "alert('Da xoa lich dat!'); window.location.href = '?module=admin&action=dashboard';";
     } elseif ($actionType === 'change_role') {
-        $targetUserId = (int)($_POST['user_id'] ?? 0);
-        $newRole = ($_POST['role'] ?? 'user') === 'admin' ? 'admin' : 'user';
-        if ($targetUserId > 0) {
-            update('users', ['role' => $newRole], "id = $targetUserId");
-            $alertScript = "alert('Da cap nhat quyen tai khoan!'); window.location.href = '?module=admin&action=dashboard';";
-        }
-    } elseif ($actionType === 'delete_user') {
-        $targetUserId = (int)($_POST['user_id'] ?? 0);
-        if ($targetUserId <= 0) {
-            $alertScript = "alert('Tai khoan khong hop le!');";
-        } elseif ($targetUserId === $currentAdminId) {
-            $alertScript = "alert('Khong the xoa tai khoan admin dang dang nhap!');";
+        $targetUserId = $_POST['user_id'];
+        $roleInput = $_POST['role'];
+        if ($roleInput === 'admin') {
+            $newRole = 'admin';
         } else {
-            delete('users', "id = $targetUserId");
-            $alertScript = "alert('Da xoa tai khoan!'); window.location.href = '?module=admin&action=dashboard';";
+            $newRole = 'user';
         }
+        update('users', ['role' => $newRole], "id = $targetUserId");
+        $alertScript = "alert('Da cap nhat quyen tai khoan!'); window.location.href = '?module=admin&action=dashboard';";
+        
+    } elseif ($actionType === 'delete_user') {
+        $targetUserId = $_POST['user_id'];
+        delete('users', "id = $targetUserId");
+        $alertScript = "alert('Da xoa tai khoan!'); window.location.href = '?module=admin&action=dashboard';";
+        
+    } elseif ($actionType === 'delete_room') {
+        $room_id = $_POST['room_id'];
+        delete('rooms', "id = $room_id");
+        $alertScript = "alert('Da xoa phong!'); window.location.href = '?module=admin&action=dashboard';";
     }
 }
 
@@ -186,7 +188,11 @@ foreach ($bookings as $b) {
                         <td><?= $room['status'] === 'available' ? 'Sẵn sàng' : 'Bảo trì' ?></td>
                         <td>
                             <a class="btn" href="?module=admin&action=rooms_admin_sua&id=<?= $room['id'] ?>">Sửa</a>
-                            <a class="btn" href="?module=admin&action=rooms_admin_xoa&id=<?= $room['id'] ?>" onclick="return confirm('Xoa phong nay?');">Xóa</a>
+                            <form method="post" action="" class="inline">
+                                    <input type="hidden" name="admin_action" value="delete_room">
+                                    <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
+                                    <button class="btn" type="submit" onclick="return confirm('Xoa phong');">Xoá</button>                            
+                                </form>
                         </td>
                     </tr>
                 <?php endforeach; ?>
@@ -202,7 +208,6 @@ foreach ($bookings as $b) {
             <tr>
                 <th>ID</th>
                 <th>Username</th>
-                <th>Quyền hiện tại</th>
                 <th>Đổi quyền</th>
             </tr>
         </thead>
@@ -212,25 +217,39 @@ foreach ($bookings as $b) {
                     <tr>
                         <td><?= htmlspecialchars($u['id']) ?></td>
                         <td><?= htmlspecialchars($u['username']) ?></td>
-                        <td><?= htmlspecialchars($u['role'] ?? 'user') ?></td>
+                        
                         <td>
                             <form class="inline" method="post" action="">
                                 <input type="hidden" name="admin_action" value="change_role">
                                 <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
                                 <select class="role-select" name="role">
-                                    <option value="user" <?= ($u['role'] ?? 'user') === 'user' ? 'selected' : '' ?>>user</option>
-                                    <option value="admin" <?= ($u['role'] ?? 'user') === 'admin' ? 'selected' : '' ?>>admin</option>
+                                    <option value="user" 
+                                        <?php
+                                            $userRole = $u['role'];
+                                            if ($userRole === 'user') {
+                                                echo 'selected';
+                                            }
+                                        ?>>user
+                                    </option>
+                                    <option value="admin" 
+                                            <?php
+                                                    $userRole = $u['role'];
+                                                if ($userRole === 'admin') {
+                                                    echo 'selected';
+                                                }
+                                                ?>>admin
+                                    </option>
                                 </select>
                                 <button class="btn" type="submit">Lưu quyền</button>
                             </form>
 
-                            <?php if ((int)$u['id'] !== $currentAdminId): ?>
+                            
                                 <form class="inline" method="post" action="">
                                     <input type="hidden" name="admin_action" value="delete_user">
                                     <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
                                     <button class="btn" type="submit" onclick="return confirm('Xoa tai khoan <?= htmlspecialchars($u['username']) ?>?');">Xoá</button>
                                 </form>
-                            <?php endif; ?>
+                            
                         </td>
                     </tr>
                 <?php endforeach; ?>

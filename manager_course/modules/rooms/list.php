@@ -54,8 +54,7 @@ $rooms = getAll("SELECT * FROM rooms ORDER BY id DESC");
                             <?php if ($room['status'] === 'available'): ?>
                                 <a class="btn" href="?module=bookings&action=create&room_id=<?= $room['id'] ?>">Đặt phòng</a>
                             <?php endif; ?>
-                            <a class="btn" href="?module=rooms&action=edit&id=<?= $room['id'] ?>">Sửa</a>
-                            <a class="btn" href="?module=rooms&action=delete&id=<?= $room['id'] ?>" onclick="return confirm('Xoa phong nay?');">Xóa</a>
+                      
                         </td>
                     </tr>
                 <?php endforeach; ?>

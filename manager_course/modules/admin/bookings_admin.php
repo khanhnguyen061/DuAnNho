@@ -15,15 +15,15 @@ if (empty($booking)) {
 $rooms = getAll("SELECT * FROM rooms WHERE status = 'available' OR id = " . (int)$booking['room_id'] . " ORDER BY name ASC");
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $roomId = (int)($_POST['room_id'] ?? 0);
-    $title = trim($_POST['title'] ?? '');
-    $startRaw = trim($_POST['start_time'] ?? '');
-    $endRaw = trim($_POST['end_time'] ?? '');
+    $roomId = $_POST['room_id'];
+    $title = trim($_POST['title']);
+    $startRaw = trim($_POST['start_time']);
+    $endRaw = trim($_POST['end_time']);
 
     $startTs = strtotime($startRaw);
     $endTs = strtotime($endRaw);
 
-    if ($roomId <= 0 || $title === '' || !$startTs || !$endTs) {
+    if ($title === '' || !$startTs || !$endTs) {
         $alertScript = "alert('Vui long nhap day du thong tin va thoi gian hop le!');";
     } elseif ($endTs <= $startTs) {
         $alertScript = "alert('Thoi gian ket thuc phai lon hon thoi gian bat dau!');";
