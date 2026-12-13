@@ -2,6 +2,7 @@
 if (!defined('_KHANH')) {
     die("Truy cap that bai");
 }
+require_once './manager_course/modules/auth/auth_khach.php';
 
 $rooms = getAll("SELECT * FROM rooms ORDER BY id DESC");
 ?>
